@@ -232,12 +232,9 @@ def sum_pixel_signals(pixels_signals, signals, pixel_index_map, track_pixel_map,
 
     # size of signals
     itrk, ipix, itick = cuda.grid(3)
-    ntrk_, npix_, nt = cuda.gridsize(3)
+    ntrk, npix, nt = cuda.gridsize(3)
 
-    if (itrk < signals.shape[0] and
-        ipix < signals.shape[1] and
-        itick < pixels_signals.shape[1]):
-
+    if (itrk < ntrk and ipix < npix and itick < nt):
         pixel_index = pixel_index_map[itrk][ipix]
 
         if pixel_index >= 0:
