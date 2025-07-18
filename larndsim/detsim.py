@@ -250,9 +250,7 @@ def sum_pixel_signals(pixels_signals, signals, pixel_index_map, track_pixel_map,
                     cuda.atomic.add(pixels_signals,
                                     (pixel_index, itick),
                                     signals[itrk][ipix][itick])
-                    cuda.atomic.add(pixels_tracks_signals,
-                                    base_idx + itick,
-                                    signals[itrk][ipix][itick])
+                    pixels_tracks_signals[base_idx + itick] += signals[itrk][ipix][itick]
                     break
 
             if not found:
