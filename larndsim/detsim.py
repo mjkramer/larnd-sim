@@ -232,34 +232,33 @@ def sum_pixel_signals(pixels_signals, signals, pixel_index_map, track_pixel_map,
 
     # size of signals
     itrk, ipix, itick = cuda.grid(3)
+    ntrk_, npix_, nt = cuda.gridsize(3)
 
-    # equivalent to num_backtrack.sum()
-    total_backtracks = offset_backtrack[-1] + num_backtrack[-1]
-
-    if itrk < signals.shape[0] and ipix < signals.shape[1]:
+    if (itrk < signals.shape[0] and
+        ipix < signals.shape[1] and
+        itick < pixels_signals.shape[1]):
 
         pixel_index = pixel_index_map[itrk][ipix]
-        # index into the jagged pixels_tracks_signals array for this pixel and tick
-        base_idx = total_backtracks * itick + offset_backtrack[pixel_index]
 
         if pixel_index >= 0:
-            counter = -99
+            found = False
             for track_idx in range(track_pixel_map[pixel_index].shape[0]):
                 if int(track_pixel_map[pixel_index][track_idx]) == -1:
                     break
                 if itrk == int(track_pixel_map[pixel_index][track_idx]):
-                    counter = track_idx
-                    if counter >= 0 and itick < signals.shape[2]:
-                        if itick < pixels_signals.shape[1] and itick > -1:
-                            cuda.atomic.add(pixels_signals,
-                                            (pixel_index, itick),
-                                            signals[itrk][ipix][itick])
-                            cuda.atomic.add(pixels_tracks_signals,
-                                            base_idx + counter,
-                                            signals[itrk][ipix][itick])
+                    found = True
+                    # index into the jagged pixels_tracks_signals array for this
+                    # pixel and track
+                    base_idx = nt * (offset_backtrack[pixel_index] + track_idx)
+                    cuda.atomic.add(pixels_signals,
+                                    (pixel_index, itick),
+                                    signals[itrk][ipix][itick])
+                    cuda.atomic.add(pixels_tracks_signals,
+                                    base_idx + itick,
+                                    signals[itrk][ipix][itick])
                     break
 
-            if counter < 0:
+            if not found:
                 overflow_flag[pixel_index] = 1
 
 @cuda.jit

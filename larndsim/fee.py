@@ -575,6 +575,7 @@ def get_adc_values(pixels_signals,
             thresholds for each pixel. Shape (n_unique_pix,)
     """
     ip = cuda.grid(1)
+    nt = pixels_signals.shape[1]
 
     # equivalent to num_backtrack.sum()
     total_backtracks = offset_backtrack[-1] + num_backtrack[-1]
@@ -604,13 +605,13 @@ def get_adc_values(pixels_signals,
                     q += curre[jc] * detector.TIME_SAMPLING * w
 
                     for itrk in range(ntrks):
-                        idx = total_backtracks * jc + offset_backtrack[ip] + itrk
+                        idx = nt * (offset_backtrack[ip] + itrk) + jc
                         current_fractions[ip][iadc][itrk] += pixels_signals_tracks[idx] * detector.TIME_SAMPLING * w
 
             elif ic < curre.shape[0]:
                 q += curre[ic] * detector.TIME_SAMPLING
                 for itrk in range(ntrks):
-                    idx = total_backtracks * ic + offset_backtrack[ip] + itrk
+                    idx = nt * (offset_backtrack[ip] + itrk) + ic
                     current_fractions[ip][iadc][itrk] += pixels_signals_tracks[idx] * detector.TIME_SAMPLING
 
             q_sum += q
@@ -638,13 +639,13 @@ def get_adc_values(pixels_signals,
                             q += curre[jc] * detector.TIME_SAMPLING * w
 
                             for itrk in range(ntrks):
-                                idx = total_backtracks * jc + offset_backtrack[ip] + itrk
+                                idx = nt * (offset_backtrack[ip] + itrk) + jc
                                 current_fractions[ip][iadc][itrk] += pixels_signals_tracks[idx] * detector.TIME_SAMPLING * w
 
                     elif ic < curre.shape[0]:
                         q += curre[ic] * detector.TIME_SAMPLING
                         for itrk in range(ntrks):
-                            idx = total_backtracks * ic + offset_backtrack[ip] + itrk
+                            idx = nt * (offset_backtrack[ip] + itrk) + ic
                             current_fractions[ip][iadc][itrk] += pixels_signals_tracks[idx] * detector.TIME_SAMPLING
 
                     q_sum += q
