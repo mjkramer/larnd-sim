@@ -9,7 +9,7 @@ from .consts import detector
 #from .consts.detector import TPC_BORDERS
 
 @cuda.jit
-def drift(tracks):
+def drift(tracks, tpc_borders):
     """
     This function takes as input an array of track segments and calculates
     the properties of the segments at the anode:
@@ -31,7 +31,7 @@ def drift(tracks):
 
         pixel_plane = detector.DEFAULT_PLANE_INDEX
 
-        for ip, plane in enumerate(detector.TPC_BORDERS):
+        for ip, plane in enumerate(tpc_borders):
             if plane[0][0]-2e-2 <= track["x"] <= plane[0][1]+2e-2 and \
                plane[1][0]-2e-2 <= track["y"] <= plane[1][1]+2e-2 and \
                min(plane[2][1]-2e-2,plane[2][0]-2e-2) <= track["z"] <= max(plane[2][1]+2e-2,plane[2][0]+2e-2):
@@ -41,7 +41,7 @@ def drift(tracks):
         track["pixel_plane"] = pixel_plane
 
         if pixel_plane != detector.DEFAULT_PLANE_INDEX:
-            z_anode = detector.TPC_BORDERS[pixel_plane][2][0]
+            z_anode = tpc_borders[pixel_plane][2][0]
             drift_distance = abs(track["z"] - z_anode)
             drift_start = abs(min(track["z_start"],track["z_end"]) - z_anode)
             drift_end = abs(max(track["z_start"],track["z_end"]) - z_anode)
