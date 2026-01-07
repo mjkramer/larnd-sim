@@ -848,7 +848,7 @@ def run_simulation(input_filename,
         start_drifting = time()
         logger.start()
         logger.take_snapshot()
-        drifting.drift[BPG,TPB](tracks)
+        drifting.drift[BPG,TPB](tracks, detector.TPC_BORDERS)
         end_drifting = time()
         logger.take_snapshot()
         logger.archive(f'drifting_mod{i_mod}')
