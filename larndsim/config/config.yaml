@@ -88,7 +88,7 @@ ndlar: &ndlarmain
     LIGHT_SIMULATED: False
     MOD2MOD_VARIATION: True
     
-ndlar_mpvmpr:
+ndlar_mpvmpr: &ndlar_mpvmpr
     <<: *ndlarmain
     SIM_PROPERTIES: singles_sim_ndlar.yaml
 
