@@ -37,7 +37,7 @@ def tile_positions(ldrift):
         ix = itile // 80
         iz = (itile % 80) // 20
         iy = itile % 20
-        x, y, z = ix*dx, (9.5-iy)*dy, (iz-1.5)*dz
+        x, y, z = (ix-0.5)*dx, (9.5-iy)*dy, (iz-1.5)*dz
         result[1+itile] = [round(x, 4), round(y, 4), round(z, 4)]
     return result
 
