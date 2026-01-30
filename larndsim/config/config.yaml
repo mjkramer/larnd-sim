@@ -93,7 +93,7 @@ ndlar_mpvmpr: &ndlar_mpvmpr
     SIM_PROPERTIES: singles_sim_ndlar.yaml
 
 ndlar_shield:
-    <<: *ndlar
+    <<: *ndlarmain
     RESPONSE:        [response_37_v2d_shield900V_fsd_ndlar_full.npz]
     RESPONSE_ID:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
