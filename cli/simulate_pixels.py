@@ -387,6 +387,8 @@ def run_simulation(input_filename,
             except:
                 print("light_det_noise_filename is not provided (required if light_simulated is True)")
 
+    farfield_enabled = cfg.get('FARFIELD_ENABLED', farfield_enabled)
+
     # Assert necessary ones
     assert pixel_layout, 'pixel_layout (file) must be specified.'
     assert simulation_properties, 'simulation_properties (file) must be specified'

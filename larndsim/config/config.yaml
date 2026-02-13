@@ -87,18 +87,38 @@ ndlar: &ndlarmain
     LIGHT_DET_NOISE: 4Mod_LNoise_Mod1_2fftx192_MR5-ish.npy
     LIGHT_SIMULATED: False
     MOD2MOD_VARIATION: True
-    
+
 ndlar_mpvmpr: &ndlar_mpvmpr
     <<: *ndlarmain
     SIM_PROPERTIES: singles_sim_ndlar.yaml
+
+ndlar_far:
+    <<: *ndlarmain
+    FARFIELD_ENABLED: True
 
 ndlar_shield:
     <<: *ndlarmain
     RESPONSE:        [response_37_v2d_shield900V_fsd_ndlar_full.npz]
     RESPONSE_ID:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
+ndlar_far_shield:
+    <<: *ndlarmain
+    FARFIELD_ENABLED: True
+    RESPONSE:        [response_37_v2d_shield900V_fsd_ndlar_full.npz]
+    RESPONSE_ID:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ndlar_mpvmpr_far:
+    <<: *ndlar_mpvmpr
+    FARFIELD_ENABLED: True
+
 ndlar_mpvmpr_shield:
     <<: *ndlar_mpvmpr
+    RESPONSE:        [response_37_v2d_shield900V_fsd_ndlar_full.npz]
+    RESPONSE_ID:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ndlar_mpvmpr_far_shield:
+    <<: *ndla_mpvmpr
+    FARFIELD_ENABLED: True
     RESPONSE:        [response_37_v2d_shield900V_fsd_ndlar_full.npz]
     RESPONSE_ID:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
