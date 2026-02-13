@@ -117,7 +117,7 @@ ndlar_mpvmpr_shield:
     RESPONSE_ID:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 ndlar_mpvmpr_far_shield:
-    <<: *ndla_mpvmpr
+    <<: *ndlar_mpvmpr
     FARFIELD_ENABLED: True
     RESPONSE:        [response_37_v2d_shield900V_fsd_ndlar_full.npz]
     RESPONSE_ID:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
