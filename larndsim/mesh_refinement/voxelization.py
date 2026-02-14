@@ -57,14 +57,17 @@ def gpu_voxelize(tracks, tpc_borders=None, voxel_size=None, z_padding=0.0):
         )
     x_min = float(np.min(tpc_borders[:,0,0])); x_max = float(np.max(tpc_borders[:,0,1]))
     y_min = float(np.min(tpc_borders[:,1,0])); y_max = float(np.max(tpc_borders[:,1,1]))
-    if len(tracks) > 0:
+    z_min = float(np.min(tpc_borders[:,2,0]))
+    z_max = float(np.max(tpc_borders[:,2,1]))
+    z_min, z_max = min(z_min, z_max), max(z_min, z_max)
+    if len(tracks) > 1:
         z_min_tracks = float(min(tracks['z_start'].min(), tracks['z_end'].min()))
         z_max_tracks = float(max(tracks['z_start'].max(), tracks['z_end'].max()))
-        z_min = min(z_min_tracks, float(np.min(tpc_borders[:,2,0]))) - z_padding
-        z_max = max(z_max_tracks, float(np.max(tpc_borders[:,2,1]))) + z_padding
+        z_min = min(z_min_tracks, z_min) - z_padding
+        z_max = max(z_max_tracks, z_max) + z_padding
     else:
-        z_min = float(np.min(tpc_borders[:,2,0]))
-        z_max = float(np.max(tpc_borders[:,2,1]))
+        z_min = z_min - z_padding
+        z_max = z_max + z_padding
     bounds = ((x_min,x_max),(y_min,y_max),(z_min,z_max))
     grid_shape = (
         int(np.ceil((x_max - x_min)/voxel_size[0])),
