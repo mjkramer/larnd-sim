@@ -72,6 +72,7 @@ module0:
 2x2_mpvmpr: &2x2_mpvmpr
     <<: *2x2modvar
     SIM_PROPERTIES:  singles_sim.yaml
+    LIGHT_SIMULATED: False
 
 2x2_mpvmpr_far: &2x2_mpvmpr_far
     <<: *2x2_mpvmpr
